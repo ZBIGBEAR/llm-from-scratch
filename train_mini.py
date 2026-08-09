@@ -4,7 +4,7 @@ minGPT 快速训练脚本
 import torch
 from torch.utils.data import Dataset
 import sys
-sys.path.insert(0, '/Users/liyuping/minGPT')
+sys.path.insert(0, './minGPT')
 from mingpt.model import GPT
 from mingpt.trainer import Trainer
 
@@ -72,7 +72,7 @@ def main():
                     x = torch.tensor([[dataset.stoi.get(c, 0) for c in prompt]],
                                     dtype=torch.long)
                     y = model.generate(x, 50, temperature=0.8, do_sample=True)[0]
-                    result = ''.join([dataset.itos[i] for i in y])
+                    result = ''.join([dataset.itos[int(i)] for i in y])
                     print(f"[{prompt}] -> {result[len(prompt):]}")
             model.train()
 
